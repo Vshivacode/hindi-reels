@@ -1,0 +1,69 @@
+import * as T from 'three';
+const data={};
+await Promise.all(['stand','mark','sniff'].map(async p=>data[p]=await(await fetch('chintu-'+p+'.bin')).arrayBuffer()));
+const V=(...args)=>new T.Vector3(...args),{sin,cos,abs,PI}=Math;
+export function chintuDog(scene,pose='stand'){
+ let seed=741;const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+ const root=new T.Group();scene.add(root);
+ const buf=data[pose], [count,triangles]=new Uint32Array(buf,0,2),geom=new T.BufferGeometry();
+ const attr=(k,o)=>geom.setAttribute(k,new T.BufferAttribute(new Float32Array(buf,8+o*12*count,count*3).slice(),3));
+ attr('position',0);attr('normal',1);geom.setIndex(new T.BufferAttribute(new Uint32Array(buf,8+24*count,triangles*3),1));
+ const sniff=pose==='sniff',angle=sniff?-.98:-.085;
+ const head=new T.Group();root.add(head);head.position.set(sniff?.334:.292,sniff?.155:.568,0);head.rotation.z=angle;
+ function mesh(g,geo,color,x,y,z,r=.77){
+  const o=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:r}));o.position.set(x,y,z);g.add(o);o.castShadow=o.receiveShadow=true;return o
+ }
+ function oval(g,c,x,y,z,w,h,d,r){const o=mesh(g,new T.SphereGeometry(1,24,18),c,x,y,z,r);o.scale.set(w,h,d);return o}
+ const line=(g,c,r,...pts)=>mesh(g,new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>V(...p))),24,r,7),c,0,0,0);
+ const coat=[],fibers=[],shades=[],a=V(),n=V(),b=V(),d=V(),q=V(),color=new T.Color();
+ for(let i=0;i<count;i++){
+  a.fromBufferAttribute(geom.attributes.position,i);n.fromBufferAttribute(geom.attributes.normal,i);
+  q.copy(a).sub(head.position).applyAxisAngle(V(0,0,1),-angle);
+  if(a.y<.305){a.x+=Math.sign(a.z)*.039*(1-a.y/.305);geom.attributes.position.setX(i,a.x)}
+  const {x,y,z}=a,patch=.005*sin(x*220+z*70)*cos(137*y)+.009*sin(x*62-z*51+48*y);
+  const mask=q.x>-.055&&q.y>-.11;
+  const tan= y+.09*sin(x*13+z*21)+patch>.431?0x8d542f:0xb57543;
+  let c=tan;
+  if(y<.095+patch||x<-.209&&x>-.258&&y>.553&&y<.621||x>.115&&x<.302&&y<.28+patch&&abs(z)<.059||x>.23&&x<.314&&abs(z)<.054&&y>.247&&y<.46)c=0xffdfae;
+  if(mask){
+   c=0xab6434;
+   if(q.y>.071&&q.x<.033)c=0x803e20;
+   if(q.x>.084&&q.y<.018)c=0x633622;
+   if(q.x>.042&&q.y<-.036+patch||q.x>.079&&abs(z)<.009+patch*.46)c=0xf6deb9;
+   if((q.x-.065)**2+(q.y-.015)**2<.00088&&abs(z)>.026)c=0x522b1c;
+   if((q.y-.047)**2+(abs(z)-.047)**2<.00026&&q.x>.059)c=0xcd884a;
+  }
+  color.set(c).multiplyScalar(.73+.38*rnd()+.09*sin(x*88+z*79));
+  coat.push(color.r,color.g,color.b);
+  const len=(mask?.0036:.008)*(.5+.8*rnd());
+  d.set(mask?-1:-.63,y<.24?-1:-.57,.12*(rnd()-.5)).projectOnPlane(n).normalize();
+  b.copy(a).addScaledVector(d,len).addScaledVector(n,len*(.21+.18*rnd()));
+  fibers.push(...a.toArray(),...b.toArray());
+  color.multiplyScalar(.42+rnd()*.62);shades.push(...color.toArray(),...color.multiplyScalar(1.36).toArray())
+ }
+ geom.setAttribute('color',new T.Float32BufferAttribute(coat,3));
+ const fur=mesh(root,geom,0xffffff,0,0,0);fur.material.vertexColors=true;
+ const strand=new T.BufferGeometry();strand.setAttribute('position',new T.Float32BufferAttribute(fibers,3));strand.setAttribute('color',new T.Float32BufferAttribute(shades,3));
+ root.add(new T.LineSegments(strand,new T.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.48})));
+ for(const s of [-1,1]){
+  oval(head,0x211311,.078,.017,.054*s,.015,.012,.014,.18);
+  oval(head,0x784220,.087,.016,.061*s,.008,.009,.007,.2);
+  oval(head,0x110e0a,.09,.017,.064*s,.006,.007,.006,.1);
+  oval(head,0xffffff,.094,.02,.067*s,.0025,.0025,.0025);
+  line(head,0x281812,.0025,[.157,-.04,.03*s],[.121,-.041,.045*s],[.096,-.038,.048*s],[.07,-.03,.057*s]);
+  for(let i=0;i<7;i++){
+   const y=-.014-rnd()*.024,x=.107+rnd()*.038;
+   line(head,0x40271e,.00039,[x,y,s*.037],[x+.007,y+.006,s*.059],[x-.008,y-.009+rnd()*.018,s*.089])
+  }
+  oval(head,0x140e0c,.189,-.018,.017*s,.005,.006,.006);
+ }
+ oval(head,0x211b19,.177,-.014,0,.016,.022,.032,.38);
+ const strap=mesh(root,new T.CylinderGeometry(.096,.098,.039,64,1,true),0xb51d16,.251,sniff?.237:.483,0);
+ strap.rotation.z=sniff?.45:-.43;strap.material.side=T.DoubleSide;
+ for(const k of [-.016,.016]){
+  const rim=mesh(strap,new T.TorusGeometry(.097,.0014,7,60),0xeeb778,0,k,0);rim.rotation.x=PI/2;
+ }
+ const tag=mesh(strap,new T.CylinderGeometry(.018,.018,.004,24),0xffba36,.071,-.029,.068);tag.rotation.x=PI/2;
+ root.position.y=-.005;
+ return {root,head,body:fur,update(){}}
+}

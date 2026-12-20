@@ -1,0 +1,61 @@
+{
+  "project": "samosa-oil",
+  "license": "Original / CC0",
+  "assets": [
+    {
+      "name": "samosa_stall",
+      "file": "models/samosa_stall.glb",
+      "script": "blender/make_samosa_stall.py",
+      "source": "Blender Python (bpy)",
+      "min_parts": 30,
+      "textures": ["procedural PBR + canvas signage"],
+      "license": "Original"
+    },
+    {
+      "name": "ape_van",
+      "file": "models/ape_van.glb",
+      "script": "blender/make_ape_van.py",
+      "source": "Blender Python (bpy)",
+      "min_parts": 25,
+      "textures": ["procedural PBR + decals"],
+      "license": "Original"
+    },
+    {
+      "name": "plant_tanks",
+      "file": "models/plant_tanks.glb",
+      "script": "blender/make_plant_tanks.py",
+      "source": "Blender Python (bpy)",
+      "min_parts": 30,
+      "textures": ["procedural brushed steel + labels"],
+      "license": "Original"
+    },
+    {
+      "name": "bus",
+      "file": "models/bus.glb",
+      "script": "blender/make_bus.py",
+      "source": "Blender Python (bpy)",
+      "min_parts": 40,
+      "textures": ["procedural red/cream paint + destination board"],
+      "license": "Original"
+    },
+    {
+      "name": "truck",
+      "file": "models/truck.glb",
+      "script": "blender/make_truck.py",
+      "source": "Blender Python (bpy)",
+      "min_parts": 25,
+      "textures": ["procedural Indian cargo truck paint + garland"],
+      "license": "Original"
+    }
+  ],
+  "characters": [
+    { "name": "raju", "file": "models/raju.glb", "script": "blender/make_characters.py", "source": "Blender Python rigged mesh", "license": "Original" },
+    { "name": "imran", "file": "models/imran.glb", "script": "blender/make_characters.py", "source": "Blender Python rigged mesh", "license": "Original" },
+    { "name": "sheela", "file": "models/sheela.glb", "script": "blender/make_characters.py", "source": "Blender Python rigged mesh", "license": "Original" },
+    { "name": "supervisor", "file": "models/supervisor.glb", "script": "blender/make_characters.py", "source": "Blender Python rigged mesh", "license": "Original" },
+    { "name": "worker_a", "file": "models/worker_a.glb", "script": "blender/make_characters.py", "source": "Blender Python rigged mesh", "license": "Original" },
+    { "name": "worker_b", "file": "models/worker_b.glb", "script": "blender/make_characters.py", "source": "Blender Python rigged mesh", "license": "Original" },
+    { "name": "bus_driver", "file": "models/bus_driver.glb", "script": "blender/make_characters.py", "source": "Blender Python rigged mesh", "license": "Original" },
+    { "name": "bus_conductor", "file": "models/bus_conductor.glb", "script": "blender/make_characters.py", "source": "Blender Python rigged mesh", "license": "Original" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "threejs-studio",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "check": "python render.py check"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "private": true
+}

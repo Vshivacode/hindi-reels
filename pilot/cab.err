@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "C:\Users\shiva\HindiExplainerStudio\pilot\motion.py", line 69, in <module>
+    sequence(tag,count,fn)
+    ~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\shiva\HindiExplainerStudio\pilot\motion.py", line 30, in sequence
+    fn(t)
+    ~~^^^
+  File "C:\Users\shiva\HindiExplainerStudio\pilot\motion.py", line 56, in sleep
+    act(t,nod,clip(t*3.1-.38)+.52*clip(1-abs(t-.11)*11))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\HindiExplainerStudio\pilot\motion.py", line 45, in act
+    q=q.slerp(Quaternion(),nod)
+ValueError: quat.slerp(): interpolation factor must be between 0.0 and 1.0
+
+Error: script failed, file: 'pilot/motion.py', exiting.

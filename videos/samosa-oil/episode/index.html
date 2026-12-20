@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pura Scene • Chintu</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{background:#11181a;color:#f7efe4;font:15px system-ui;margin:0;display:grid;justify-items:center;align-content:center;min-height:100svh;gap:10px}main{width:min(92vw,510px);text-align:center}canvas{height:min(72svh,154vw);aspect-ratio:9/16;display:block;margin:auto;border-radius:8px;background:#243333}header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-size:13px;letter-spacing:.07em;margin-bottom:10px}button,select{background:#213539;color:#fff;border:0;padding:10px 12px;border-radius:7px;cursor:pointer}button#go{background:#ffc946;color:#1f2526;font-weight:bold;min-width:70px}input{width:100%;accent-color:#ffca42;margin:14px 0}#info{color:#bcd2cb;font-size:13px;min-height:20px;margin:8px 0}output{font-variant-numeric:tabular-nums}
+</style>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<main><header><b>PURA SCENE</b><span>CHINTU BHAI · 01</span></header>
+<canvas id="film"></canvas><audio id="vo" preload="auto" src="/samosa-oil-audio.wav"></audio>
+<input aria-label="Position" id="seek" type="range" step=".01" min="0" max="49.803" value="0">
+<nav><button id="go" disabled>Play</button><button id="prev">‹</button><button id="next">›</button><output id="clock">0.00 / 49.80</output><select id="speed" aria-label="Speed"><option>.5</option><option>.75</option><option selected>1</option></select></nav>
+<div id="info">Loading 3D assets…</div></main>
+<script>window.onerror=(m)=>document.getElementById('info').textContent=m;window.onunhandledrejection=e=>document.getElementById('info').textContent=String(e.reason)</script>
+<script type="module" src="player.js"></script></html>

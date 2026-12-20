@@ -1,0 +1,21 @@
+{
+  "title": "Chintu-Samosa-Oil-Biodiesel",
+  "safe": [56, 180, 584, 934],
+  "accent": ["markCart", "evening", "settle", "wash", "highway", "finale"],
+  "beats": {
+    "rush":     { "scene": "street", "headline": "", "step": 0, "cuts": [[0.0, "rushWide"]] },
+    "drop":     { "scene": "street", "headline": "", "step": 0, "cuts": [[0.0, "sunilBite"], [0.5, "samosaDrop"]] },
+    "markCart": { "scene": "street", "headline": "", "step": 0, "cuts": [[0.0, "chintuSniff"], [0.45, "cartMark"]] },
+    "evening":  { "scene": "street", "headline": "EVENING", "step": 0, "cuts": [[0.0, "sunsetPour"]] },
+    "collect":  { "scene": "street", "headline": "RUCO AGENCY", "step": 0, "cuts": [[0.0, "vanArrive"], [0.5, "imranPay"]] },
+    "transit":  { "scene": "street", "headline": "", "step": 0, "cuts": [[0.0, "vanTraffic"]] },
+    "filter":   { "scene": "plant",  "headline": "STEP 1: FILTER", "step": 1, "cuts": [[0.0, "plantWide"], [0.48, "meshFilter"]] },
+    "react":    { "scene": "plant",  "headline": "STEP 2: REACTOR", "step": 2, "cuts": [[0.0, "reactorMed"], [0.52, "moleculeMacro"]] },
+    "settle":   { "scene": "plant",  "headline": "STEP 3: SETTLE", "step": 3, "cuts": [[0.0, "clockSettle"]] },
+    "drain":    { "scene": "plant",  "headline": "", "step": 3, "cuts": [[0.0, "glycerinDrain"], [0.52, "goldenJar"]] },
+    "wash":     { "scene": "plant",  "headline": "STEP 4: WASH & TEST", "step": 4, "cuts": [[0.0, "washLab"]] },
+    "blend":    { "scene": "plant",  "headline": "BLEND B20", "step": 4, "cuts": [[0.0, "depotBlend"]] },
+    "highway":  { "scene": "street", "headline": "BIODIESEL", "step": 5, "cuts": [[0.0, "busTruckDusk"]] },
+    "finale":   { "scene": "street", "headline": "", "step": 5, "cuts": [[0.0, "busAtStall"], [0.38, "chintuBusMark"], [0.72, "rajuPollFreeze"]] }
+  }
+}

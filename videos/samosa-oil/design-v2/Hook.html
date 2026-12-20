@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><link rel="icon" href="data:,"><meta charset="utf-8"><title>Pura Scene • Opening test</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{background:#121416;color:#ede9dd;font:16px system-ui;display:grid;place-items:center;min-height:100svh;margin:0}
+main{width:min(91vw,44vh,480px)}#stage{aspect-ratio:9/16;position:relative;cursor:pointer;background:#29282a;border-radius:12px;overflow:hidden}canvas{width:100%;height:100%}
+#caption{position:absolute;bottom:28%;left:5%;right:12%;text-align:center;font:bold min(5vw,2.6vh) Arial;color:#ffdf84;text-shadow:0 2px 4px black,-1px -1px 1px black,1px 1px 1px black;-webkit-text-stroke:3px #27120c;paint-order:stroke fill}
+#status{position:absolute;inset:38% 10%;text-align:center}
+header,footer{display:flex;justify-content:space-between;align-items:center;margin:10px 0}b{color:#ff9b68;font-size:12px;letter-spacing:2px}a{color:#eee}input{width:100%;margin:12px 0 0;accent-color:#ed7a45}button{border:0;border-radius:6px;font:bold 16px Arial;background:#ff955f;padding:10px 24px;cursor:pointer}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<main><header><b>PURA SCENE / HOOK 02</b><a href="Gallery.html">Designs</a></header><div id="stage"><div id="caption"></div><div id="status">Loading the street and voices…</div></div>
+<input type="range" id="seek" min="0" max="8" step="0.01" value="0" aria-label="Preview time">
+<footer><button id="play" disabled>Play</button><span id="time"></span></footer></main>
+<script type=module src="./plates.js"></script></html>

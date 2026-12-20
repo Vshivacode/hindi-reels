@@ -1,0 +1,364 @@
+{
+  "title": "Pura-Scene-Phone-V8",
+  "safe": [
+    56,
+    180,
+    584,
+    934
+  ],
+  "accent": [
+    "offer",
+    "weights",
+    "layer"
+  ],
+  "beats": {
+    "lane": {
+      "scene": "shop",
+      "cuts": [
+        [
+          0.0,
+          "walk"
+        ],
+        [
+          "@1",
+          "carry"
+        ]
+      ]
+    },
+    "arrive": {
+      "scene": "shop",
+      "cuts": [
+        [
+          0.0,
+          "approach"
+        ],
+        [
+          "@1",
+          "present"
+        ]
+      ]
+    },
+    "inspect": {
+      "scene": "shop",
+      "cuts": [
+        [
+          0.0,
+          "appraisal"
+        ],
+        [
+          "@1",
+          "wear"
+        ]
+      ]
+    },
+    "reaction": {
+      "scene": "shop",
+      "cuts": [
+        [
+          0.0,
+          "dream"
+        ],
+        [
+          0.58,
+          "reaction"
+        ]
+      ]
+    },
+    "shop": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0,
+          "benchArrival"
+        ]
+      ]
+    },
+    "question": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0,
+          "unthread"
+        ]
+      ]
+    },
+    "open": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0,
+          "peel"
+        ]
+      ]
+    },
+    "reveal": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0,
+          "reveal"
+        ]
+      ]
+    },
+    "contacts": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0.0,
+          "probe"
+        ]
+      ]
+    },
+    "layer": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0.0,
+          "edge"
+        ],
+        [
+          "@1",
+          "section"
+        ]
+      ]
+    },
+    "conduct": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0.0,
+          "track"
+        ],
+        [
+          "@1",
+          "test"
+        ]
+      ]
+    },
+    "protect": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0.0,
+          "patina"
+        ]
+      ]
+    },
+    "work": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0.0,
+          "worker"
+        ],
+        [
+          "@1",
+          "intake"
+        ]
+      ]
+    },
+    "battery": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0.0,
+          "battery"
+        ]
+      ]
+    },
+    "screen": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0.0,
+          "screen"
+        ]
+      ]
+    },
+    "shell": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0.0,
+          "shell"
+        ]
+      ]
+    },
+    "break": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0.0,
+          "lever"
+        ],
+        [
+          0.33,
+          "break"
+        ],
+        [
+          0.69,
+          "chips"
+        ]
+      ]
+    },
+    "sort": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0,
+          "loadTray"
+        ],
+        [
+          "@1",
+          "feed"
+        ]
+      ]
+    },
+    "refine": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0,
+          "current"
+        ],
+        [
+          "@1",
+          "cathode"
+        ]
+      ]
+    },
+    "samples": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0,
+          "bullion"
+        ],
+        [
+          0.48,
+          "results"
+        ]
+      ]
+    },
+    "trace": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0.0,
+          "trace"
+        ]
+      ]
+    },
+    "scale": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0.0,
+          "scale"
+        ]
+      ]
+    },
+    "weights": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0.0,
+          "weights"
+        ]
+      ]
+    },
+    "dozens": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0.0,
+          "count"
+        ]
+      ]
+    },
+    "return": {
+      "scene": "shop",
+      "cuts": [
+        [
+          0.0,
+          "return"
+        ]
+      ]
+    },
+    "ask": {
+      "scene": "shop",
+      "cuts": [
+        [
+          0.0,
+          "ask"
+        ]
+      ]
+    },
+    "look": {
+      "scene": "shop",
+      "cuts": [
+        [
+          0.0,
+          "look"
+        ]
+      ]
+    },
+    "offer": {
+      "scene": "shop",
+      "cuts": [
+        [
+          0.0,
+          "slip"
+        ]
+      ]
+    },
+    "share": {
+      "scene": "shop",
+      "cuts": [
+        [
+          0.0,
+          "dog"
+        ]
+      ]
+    },
+    "follow": {
+      "scene": "shop",
+      "cuts": [
+        [
+          0,
+          "flinch"
+        ],
+        [
+          "@1",
+          "dogExit"
+        ]
+      ]
+    },
+    "smelt": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0,
+          "furnace"
+        ],
+        [
+          "@1",
+          "casting"
+        ]
+      ]
+    },
+    "residue": {
+      "scene": "bench",
+      "cuts": [
+        [
+          0,
+          "sludge"
+        ],
+        [
+          "@1",
+          "lab"
+        ]
+      ]
+    }
+  }
+}

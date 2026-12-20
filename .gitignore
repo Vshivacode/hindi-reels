@@ -1,0 +1,14 @@
+work/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.dll
+node_modules/
+*.mp4
+*.partial.mp4
+*.blend
+*.blend1
+*.blend2
+.DS_Store
+Thumbs.db
