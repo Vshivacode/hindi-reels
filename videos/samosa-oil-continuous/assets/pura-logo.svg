@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="20" fill="#f7eedc"/>
-  <rect x="3" y="3" width="122" height="122" rx="17" fill="none" stroke="#24160e" stroke-width="4" stroke-opacity="0.22"/>
-  <text x="64" y="60" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="38" letter-spacing="1" fill="#1b1817">PURA</text>
-  <g transform="translate(64 88) rotate(-4)">
-    <rect x="-46" y="-17" width="92" height="34" rx="5" fill="#b82518"/>
-    <text x="0" y="7" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="22" letter-spacing="2.5" fill="#fff6e3">SCENE</text>
-  </g>
-</svg>

@@ -68,28 +68,39 @@ export function liquidStudy(i,{g,aim,ball,box,tube,ring,cyl,mesh,node,rand,pavem
  
  // Dense radial mesh keeps the specular bands continuous.
  const disk=new T.RingGeometry(.00001,r,lo?42:192,lo?16:94);disk.rotateX(-PI/2);
- const p=disk.attributes.position;
- for(let k=0;k<p.count;k++)p.setY(k,surface(p.getX(k),p.getZ(k)));
+ const p=disk.attributes.position,diskOrig=p.array.slice();
+ const calcSurface=(x,z,tt)=>{
+  const d=Math.hypot(x-offset,z),rad=Math.hypot(x,z);
+  return h+.009*Math.exp((rad-r)*220)+((i===3||i===4?.00028:.0016)+.003*(stream||i===2))*sin(157*d-8*tt+sin(z*42)*.36)*Math.exp(-d*9)+(i===3||i===4?.00016:.0016)*sin(x*74+tt)*cos(z*49-tt)+(stream?.019*Math.exp(-((d-.033)**2)/.00019)-.016*Math.exp(-d*80):0);
+ };
+ for(let k=0;k<p.count;k++)p.setY(k,calcSurface(p.getX(k),p.getZ(k),t));
  disk.computeVertexNormals();mesh(g,disk,oil,0,0,0);
+ let jetGeo=null,jetOrig=null,splashes=[];
  if(stream){
- const jet=new T.CylinderGeometry(.023,.012, .54,lo?20:64,lo?24:100, true),a=jet.attributes.position;
- for(let k=0;k<a.count;k++){
- const y=a.getY(k)+.27,u=1+.027*sin(77*y-9*t)+.018*sin(193*y+t);
- a.setXYZ(k,a.getX(k)*u+offset-.39*y*y+.002*sin(31*y+t),y+h-.012,a.getZ(k)*u)
- }
- jet.computeVertexNormals();mesh(g,jet,oil,0,0,0);
+ jetGeo=new T.CylinderGeometry(.023,.012, .54,lo?20:64,lo?24:100, true);
+ const a=jetGeo.attributes.position;jetOrig=a.array.slice();
+ const calcJet=(tt)=>{
+  for(let k=0;k<a.count;k++){
+   const bx=jetOrig[3*k],by=jetOrig[3*k+1],bz=jetOrig[3*k+2];
+   const y=by+.27,u=1+.042*sin(77*y-14*tt)+.022*sin(193*y-7*tt);
+   a.setXYZ(k,bx*u+offset-.39*y*y+.003*sin(31*y-6*tt),y+h-.012,bz*u);
+  }
+  a.needsUpdate=true;if(!lo)jetGeo.computeVertexNormals();
+ };
+ calcJet(t);mesh(g,jetGeo,oil,0,0,0);
  for(let j=0;j<(lo?6:13);j++){
- const u=rand()*6.28,d=.042+rand()*.049,s=.001+rand()*.004;
- ball(g,oil,offset+d*cos(u),h+.014+rand()*.048,d*sin(u),s,s*1.48,s)
+ const u=rand()*6.28,d=.042+rand()*.049,s=.0015+rand()*.004;
+ splashes.push({m:ball(g,oil,offset+d*cos(u),h+.014+rand()*.048,d*sin(u),s,s*1.48,s),ang:u,d,s});
  }
  }
  const bubble=physical(0xffe7b8,.79,.035,1.1);bubble.transparent=true;bubble.opacity=.48;bubble.transmission=0;bubble.depthWrite=false;
+ const bubs=[],flakes=[];
  for(let j=0;j<(lo?28:(i===2?330:i<2?150:37));j++){
- const u=rand()*6.28,d=stream?.03+rand()*.05:.185*Math.sqrt(rand()),x=offset+d*cos(u),z=d*sin(u),s=.001+rand()**3*.007;
+ const u=rand()*6.28,d=stream?.03+rand()*.05:.185*Math.sqrt(rand()),x=offset+d*cos(u),z=d*sin(u),s=.0012+rand()**3*.007;
  if(Math.hypot(x,z)>.187)continue;
- const y=surface(x,z);
- ball(g,bubble,x,y-.0005,z,s,s*.77,s).name='bubble';
- if(i<2&&j%3===0){const f=mesh(g,new T.DodecahedronGeometry(.002+rand()*.006),0x421d08,x,y,z);f.scale.set(1.6,.58,1);f.rotation.y=u}
+ const y=calcSurface(x,z,t);
+ const bm=ball(g,bubble,x,y-.0005,z,s,s*.77,s);bm.name='bubble';bubs.push({m:bm,x,z,ph:j*.7,r:d,a:u});
+ if(i<2&&j%3===0){const f=mesh(g,new T.DodecahedronGeometry(.002+rand()*.006),0x421d08,x,y,z);f.scale.set(1.6,.58,1);f.rotation.y=u;flakes.push({m:f,x,z,r:d,a:u,y0:y});}
  }
  if(i===2){
  for(let j=0;j<3;j++)tube(g,steel,.009,[0,.21,0],[.051*cos(j*2.09),.23,.051*sin(j*2.09)],[.127*cos(j*2.09),.25,.127*sin(j*2.09)]);
@@ -103,5 +114,26 @@ export function liquidStudy(i,{g,aim,ball,box,tube,ring,cyl,mesh,node,rand,pavem
  [[.15,.75,.29],[0,.24,0],38],[[.32,.56,.56],[-.022,.305,0],32],
  [[.15,.82,.34],[0,.24,0],39],[[.12,.423,1.12],[0,.26,0],34],
  [[.22,.55,.89],[0,.181,0],32],[[.17,.56,.46],[-.038,.265,0],29]][i];
- aim(eye,look,fov)
+ aim(eye,look,fov);
+ return {
+  update(tt){
+   for(let k=0;k<p.count;k++){
+    const x=diskOrig[3*k],z=diskOrig[3*k+2];
+    p.setY(k,calcSurface(x,z,tt));
+   }
+   p.needsUpdate=true;if(!lo)disk.computeVertexNormals();
+   if(jetGeo){
+    const a=jetGeo.attributes.position;
+    for(let k=0;k<a.count;k++){
+     const bx=jetOrig[3*k],by=jetOrig[3*k+1],bz=jetOrig[3*k+2];
+     const y=by+.27,u=1+.042*sin(77*y-14*tt)+.022*sin(193*y-7*tt);
+     a.setXYZ(k,bx*u+offset-.39*y*y+.003*sin(31*y-6*tt),y+h-.012,bz*u);
+    }
+    a.needsUpdate=true;if(!lo)jetGeo.computeVertexNormals();
+    splashes.forEach((sp,idx)=>{const cy=(tt*3.2+idx*.37)%1;sp.m.position.set(offset+sp.d*cos(sp.ang+tt*.6),h+.008+sin(cy*PI)*.055,sp.d*sin(sp.ang+tt*.6));});
+   }
+   bubs.forEach(b=>{const xx=offset+b.r*cos(b.a+tt*.35),zz=b.r*sin(b.a+tt*.35);b.m.position.set(xx,calcSurface(xx,zz,tt)+.001,zz);});
+   flakes.forEach(f=>{const xx=offset+f.r*cos(f.a+tt*.35),zz=f.r*sin(f.a+tt*.35);f.m.position.set(xx,calcSurface(xx,zz,tt)+.0015,zz);f.m.rotation.y=f.a+tt*.4;});
+  }
+ };
 }
