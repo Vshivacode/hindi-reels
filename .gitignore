@@ -6,6 +6,8 @@ __pycache__/
 *.dll
 node_modules/
 *.mp4
+!reference-videos/
+!reference-videos/**/*.mp4
 *.partial.mp4
 *.blend
 *.blend1
