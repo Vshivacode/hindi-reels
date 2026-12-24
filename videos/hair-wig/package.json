@@ -1,0 +1,16 @@
+{
+  "name": "bonfire-to-heater",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "render": "python studio.py render"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "private": true
+}
